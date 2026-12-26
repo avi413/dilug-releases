@@ -46,6 +46,7 @@ small{color:#D9CCFF;font-size:14px}
 .go{margin-top:22px}
 #site [hidden]{display:none}
 .btn{display:inline-block;border-radius:20px;padding:14px 30px;background:#FFD02E;color:#12143A;font-weight:700}
+.go small{display:block;margin-top:10px;font-size:16px;color:#EFE9FF}
 .sheet{position:relative;background:#fff;border-radius:32px 32px 0 0;margin-top:-32px;padding:64px 20px 88px}
 .sheet>section{max-width:980px;margin:0 auto}
 #site .ways h2{text-align:center;margin-bottom:40px}
@@ -95,7 +96,7 @@ small{color:#D9CCFF;font-size:14px}
 <div class="say">
 <h1>דילוג</h1>
 <p>הודעות שקופצות מטלפון לטלפון,<br>גם כשאין אינטרנט</p>
-<div class="go"><a class="btn" id="store" hidden>הורדה מ-Google Play</a><span class="btn" id="soon" hidden>בקרוב ב-Google Play</span></div>
+<div class="go"><a class="btn" id="store">הורדה מ-Google Play</a><small id="soon" hidden>כרגע לבודקים שהוזמנו</small></div>
 </div>
 </header>
 <div class="sheet">
@@ -130,7 +131,6 @@ small{color:#D9CCFF;font-size:14px}
 </section>
 <footer>
 <a href="https://dilug.app/privacy">מדיניות פרטיות</a><a href="https://dilug.app/terms">תנאי שימוש</a><a href="mailto:support@dilug.app">support@dilug.app</a>
-<a href="https://github.com/avi413/dilug-releases/releases/latest">גרסת הבדיקה לאנדרואיד</a>
 <span>לבני 13 ומעלה · לאנדרואיד בלבד, בינתיים</span>
 </footer>
 </div>
@@ -226,7 +226,7 @@ function band(g,W,H,t,kind){
   g.fillStyle=INK;[-8,0,8].forEach(function(x){g.beginPath();g.arc(m2[0]+x,m2[1]-1,2.3,0,7);g.fill()});
 }
 function site(){
-  el("site").hidden=false;el("store").href=LINKS.store;el("store").hidden=!LINKS.open;el("soon").hidden=LINKS.open;document.querySelector("main").hidden=true;
+  el("site").hidden=false;el("store").href=LINKS.store;el("soon").hidden=LINKS.open;document.querySelector("main").hidden=true;
   var still=matchMedia("(prefers-reduced-motion:reduce)").matches,all=[].slice.call(document.querySelectorAll("#site canvas")),seen=new Set(),t0=performance.now();
   function paint(c,t){var f=fit(c);if(!f[1])return;if(c.id==="hero")scene(f[0],f[1],f[2],t,{id:4,k:(t-.3)/1.7,rest:t-2},null,-1,118);else band(f[0],f[1],f[2],t,+c.dataset.kind)}
   if(still){var p=function(){all.forEach(function(c){paint(c,c.id==="hero"?6:1.4)})};p();addEventListener("resize",p);return}
